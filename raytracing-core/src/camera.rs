@@ -341,4 +341,41 @@ impl Camera {
         let p = Vec3::random_in_unit_disk();
         Point3(*self.center + self.defocus_disk_u * p.0 + self.defocus_disk_v * p.1)
     }
+
+    pub fn image_width(&self) -> usize {
+        self.image_width
+    }
+
+    pub fn image_height(&self) -> usize {
+        self.image_height
+    }
+
+    pub fn render_to_buffer(&self, world: &HittableList) -> Vec<u8> {
+        let total_pixels = self.image_width * self.image_height;
+        let mut buffer = Vec::with_capacity(total_pixels * 3);
+
+        let rows: Vec<Vec<Color3>> = (0..self.image_height)
+            .into_par_iter()
+            .map(|row| {
+                let mut row_colors = Vec::with_capacity(self.image_width);
+                for col in 0..self.image_width {
+                    let pixel_color = self.sample_pixel(col, row, world);
+                    let color = Color3::new_from_vec3(pixel_color * self.pixel_samples_scale);
+                    row_colors.push(color);
+                }
+                row_colors
+            })
+            .collect();
+
+        for row_colors in rows {
+            for color in row_colors {
+                let Color3(Vec3(r, g, b)) = color.gamma_correct();
+                let interval = Interval::from(0.0, 0.999);
+                buffer.push((interval.clamp(r) * 255.99) as u8);
+                buffer.push((interval.clamp(g) * 255.99) as u8);
+                buffer.push((interval.clamp(b) * 255.99) as u8);
+            }
+        }
+        buffer
+    }
 }

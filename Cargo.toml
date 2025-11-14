@@ -1,9 +1,6 @@
-[package]
-name = "raytracing"
-version = "0.1.0"
-edition = "2024"
+[workspace]
+members = ["raytracing-core", "raytracing-web"]
+resolver = "2"
 
-[dependencies]
-indicatif = "0.18.0"
-rand = "0.8.5"
-rayon = "1.8"
+[workspace.dependencies]
+# 共享依赖

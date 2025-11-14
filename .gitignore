@@ -1,1 +1,34 @@
+# Rust 编译输出
 /target
+**/target
+
+# 生成的图像文件
+*.ppm
+
+# WebAssembly 输出 (wasm-pack)
+raytracing-web/pkg/
+
+# macOS 系统文件
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# IDE 和编辑器文件
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+rust-analyzer/
+flycheck0/
+*.sublime-project
+*.sublime-workspace
+
+# 缓存标记
+CACHEDIR.TAG
+
+# 编译后的 wasm 文件
+*.wasm
+
+# 日志文件
+*.log

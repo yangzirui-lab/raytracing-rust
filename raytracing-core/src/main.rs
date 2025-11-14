@@ -1,4 +1,4 @@
-use raytracing::{
+use raytracing_core::{
     camera::Camera,
     color::Color3,
     hittable::HittableList,
